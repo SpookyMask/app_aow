@@ -1,0 +1,19 @@
+{
+  "disableBundledSkills": true,
+  "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false,
+  "disableClaudeAiConnectors": true,
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "additionalDirectories": [
+      "../app-tf/TimeFlow/settings/examples"
+    ],
+    "deny": [
+      "Skill",
+      "mcp__*",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

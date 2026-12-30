@@ -32,3 +32,12 @@ A running game is saved in the browser after every decision. Add `?seed=5` to th
 | `packages/ai` | The computer opponent. It gets the same view and events as a human player |
 | `apps/web` | The interface. All text is in `src/i18n` |
 | `tools/sim` | Automatic games |
+
+
+
+## How it was made
+
+1. Asked Claude App to summarize Sun Tzu's Art of War in MD format.
+2. Then told it to generate SPECS.md, the specification for a board game played on computer, based on that game.
+3. I put the SPECS.md file in this empty project and asked Claude to build the game according to it.
+Tho model was Opus 5.6 high effort
