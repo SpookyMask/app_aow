@@ -9,6 +9,7 @@ export { createGame, seasonName, VERSION, weatherOdds } from "./phases/start";
 export * from "./random";
 export * from "./resolve";
 export * from "./rng";
+export * from "./scenario";
 export * from "./skirmish";
 export * from "./supply";
 export * from "./types";

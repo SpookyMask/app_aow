@@ -1,0 +1,116 @@
+{
+  "app.title": "Whole and Intact",
+  "app.tagline": "Two states compete for the lands between them. Land taken undamaged is worth far more than ruins.",
+  "player.A": "Azure", "player.B": "Crimson", "player.none": "Unclaimed",
+
+  "menu.continue": "Continue game", "menu.continueInfo": "Season {season}, {who}",
+  "menu.new": "New game", "menu.skirmish": "Skirmish: one battle", "menu.tutorial": "Tutorial", "menu.rules": "Rules", "menu.settings": "Settings",
+  "common.back": "Back", "common.next": "Continue", "common.close": "Close", "common.cancel": "Cancel", "common.confirm": "Confirm", "common.undo": "Undo", "common.none": "None", "common.menu": "Menu",
+  "common.vsComputer": "Computer ({level}, {personality})", "common.twoPlayers": "two players",
+
+  "new.title": "New game", "new.opponent": "Opponent", "new.computer": "Computer", "new.human": "Second player on this computer",
+  "new.side": "You play", "new.level": "Level", "new.personality": "Personality", "new.start": "Start game", "new.replace": "This replaces your saved game.",
+  "level.student": "Student", "level.general": "General", "level.master": "Master",
+  "level.student.info": "Looks at this season only and ignores deception.",
+  "level.general.info": "Looks one season ahead. Uses scouts, decoys and envoys.",
+  "level.master.info": "Looks two seasons ahead, uses every spy mission and learns your habits.",
+  "personality.patient": "Patient", "personality.bold": "Bold", "personality.deceptive": "Deceptive",
+  "personality.patient.info": "Values land kept intact and public support.", "personality.bold.info": "Seeks battle and enemy land.", "personality.deceptive.info": "Relies on decoys, spies and false reports.",
+
+  "pass.title": "Pass to {player}", "pass.text": "The other player should look away. Nothing secret is on this page.", "pass.ready": "I am {player}. Show my side", "pass.peek": "Season {season}",
+  "wait.title": "The computer is thinking",
+
+  "setup.title": "Place your armies, {player}", "setup.text": "Put {total} strength in {min} to {max} home regions, at most {perRegion} in each. Your decoy goes in another home region.",
+  "setup.left": "Strength left to place: {n}", "setup.default": "Use quick start placement", "setup.decoy": "Decoy here", "setup.lock": "Lock placement", "setup.less": "Less strength in {region}", "setup.more": "More strength in {region}",
+
+  "season.spring": "Spring", "season.summer": "Summer", "season.autumn": "Autumn", "season.winter": "Winter", "season.number": "Season {n} of {total}",
+  "weather.clear": "Clear", "weather.rain": "Rain", "weather.wind": "Wind", "weather.fog": "Fog", "weather.snow": "Snow",
+  "weather.clear.info": "No effect", "weather.rain.info": "No Forced March, no Fire", "weather.wind.info": "A winning Fire gets +1", "weather.fog.info": "Each spy mission costs 1 more supply", "weather.snow.info": "No Forced March, no Fire, +1 upkeep per army in the field",
+  "phase.setup": "Setup", "phase.spy": "Spies", "phase.plan": "Plan", "phase.peace": "Peace offer", "phase.listener": "Listener", "phase.gap": "Battle", "phase.tactics": "Battle", "phase.observer": "Battle", "phase.over": "Game over",
+
+  "top.unity": "Unity", "top.supply": "Supply", "top.forecast": "Upkeep this season {upkeep}, next income {income}", "top.shaken": "Shaken", "top.initiative": "Initiative: {player}", "top.siege": "{player} siege: {n} of {total}", "top.score": "Score now",
+
+  "terrain.Capital": "Capital", "terrain.Plains": "Plains", "terrain.Forest": "Forest", "terrain.Pass": "Pass", "terrain.Marsh": "Marsh", "terrain.Hills": "Hills", "terrain.City": "City",
+  "region.A1": "Azure Court", "region.A2": "Long Fields", "region.A3": "Cedar Shade", "region.A4": "Stone Gate",
+  "region.N1": "Reed Marsh", "region.N2": "West Ridge", "region.N3": "West Meadow", "region.N4": "Crossroads", "region.N5": "East Ridge", "region.N6": "East Meadow", "region.N7": "Old Forest",
+  "region.B1": "Crimson Court", "region.B2": "Broad Fields", "region.B3": "Pine Shade", "region.B4": "Iron Gate",
+
+  "map.label": "Map of the 15 regions. Use Tab or the arrow keys to move between regions and Enter to select.",
+  "map.region": "{name}, {terrain}, value {value}, supply {supply}, {controller}{state}{pieces}",
+  "map.ravaged": ", ravaged", "map.myArmy": ", your army of strength {n}", "map.myDecoy": ", your decoy", "map.enemy": ", enemy piece of unknown strength", "map.note": " with your note: {note}", "map.target": ", can be reached",
+  "map.legend": "Value and supply", "map.value": "Value", "map.supply": "Supply",
+
+  "region.controller": "Controlled by", "region.condition": "Condition", "region.intact": "Intact", "region.ravaged": "Ravaged: no supply, no score",
+  "region.battleHere": "If there is a battle here", "region.none": "Select a region or an army on the map.",
+  "mod.hold": "+{n} for an army that Holds here", "mod.holdNone": "No terrain bonus for Holding", "mod.fire": "Fire is allowed", "mod.fireWind": "Fire is allowed and gets +1 from the wind", "mod.noFireTerrain": "No Fire on this terrain", "mod.noFireWeather": "No Fire in this weather",
+  "mod.ambush": "A winning Ambush gives +{n}", "mod.flank": "A winning Flank gives only +{n}", "mod.shaken": "{player} is Shaken: -1 power", "mod.forced": "A Forced March gives -1 power", "mod.capital": "Only a siege can take a capital",
+  "mod.repeat": "{player} used {direct} and {indirect} last time: 1 less if repeated",
+
+  "note.label": "Your note on this piece", "note.placeholder": "For example: probably decoy",
+  "report.latest": "Reported: strength {n} (season {season})", "report.decoy": "Reported: decoy (season {season})", "report.none": "No reports on this piece",
+
+  "army.title": "Army, strength {n}", "army.decoy": "Decoy", "army.enemy": "Enemy piece", "army.howto": "Now select a region on the map: next to the army to March, two moves away for a Forced March.",
+  "order.title": "Order", "order.hold": "Hold", "order.march": "March to {to}", "order.forced": "Forced March to {to}", "order.via": "through {via}", "order.free": "free", "order.cost": "{n} supply",
+  "order.forage": "Forage: no upkeep, but the region becomes Ravaged", "order.instruction": "When it arrives", "order.instructionHold": "In this region",
+  "instruction.envoy": "Envoy", "instruction.assault": "Assault", "instruction.pass": "Pass",
+  "instruction.envoy.info": "Take it intact for {n} supply", "instruction.assault.info": "Take it for free, but Ravaged", "instruction.pass.info": "Leave control as it is",
+  "order.split": "Split the army", "order.splitLess": "Smaller second part", "order.splitMore": "Larger second part", "order.join": "Join the parts again", "order.parts": "Parts of this army", "order.part": "Strength {n}: {order}", "order.unavailable": "Forced March is not possible in {weather}.",
+
+  "action.title": "State actions here", "action.recruit": "Recruit", "action.recruitInfo": "{n} supply per strength", "action.restore": "Restore this region", "action.alliance": "Offer an alliance", "action.bid": "Your bid (at least {min})", "action.decoy": "Place a decoy", "action.none": "Nothing to buy here now.",
+  "action.spy": "Hire a spy", "action.peace": "Offer peace", "action.peaceInfo": "If accepted, the game is scored now",
+  "bottom.actions": "Actions", "bottom.cost": "Cost {n} of {supply}", "bottom.left": "{n} supply left after upkeep", "bottom.unpaid": "Upkeep of {n} cannot be paid in full. An unpaid army loses 1 strength and you lose 1 Unity.", "bottom.lock": "Lock orders", "bottom.locked": "Orders cannot change after locking.",
+  "chip.recruit": "Recruit {n} in {region}", "chip.restore": "Restore {region}", "chip.alliance": "Bid {n} for {region}", "chip.decoy": "Decoy in {region}", "chip.remove": "Remove: {what}",
+
+  "spy.title": "Assign your spies", "spy.none": "You have no spies this season.", "spy.n": "Spy {n}", "spy.mission": "Mission", "spy.target": "Target", "spy.lock": "Send spies", "spy.skip": "Continue without missions", "spy.rest": "Rest", "spy.cost": "Cost {n} of {supply} supply", "spy.clickHint": "You can also select an enemy piece on the map to Scout it.", "spy.piece": "Enemy piece in {region}",
+  "mission.scout": "Scout", "mission.listener": "Listener", "mission.observer": "Observer", "mission.counterspy": "Counterspy", "mission.courier": "False courier",
+  "mission.scout.info": "Learn a piece's strength before you plan.", "mission.listener.info": "Learn a piece's order after both sides lock. You may then change one of yours.", "mission.observer.info": "In a battle there, see the enemy's Direct tactic and then change one of yours.", "mission.counterspy.info": "Catch enemy spies aimed at this region and send a false report.", "mission.courier.info": "Every enemy Scout report is false this season. You lose this spy.",
+  "false.strength": "False strength", "false.direct": "False tactic", "false.order": "False order", "false.random": "Random", "false.yours": "Reported strength of your pieces", "false.hold": "Hold", "false.march": "March to {to}",
+
+  "listener.title": "Your Listener reports", "listener.text": "You may change the order of one of your armies, or keep your plan.", "listener.report": "The piece in {region}:", "listener.order.hold": "Hold", "listener.order.march": "March to {to}", "listener.order.forced": "Forced March to {to}", "listener.keep": "Keep my plan", "listener.change": "Use the changed order", "listener.one": "Only one order can change. Undo first to change another.",
+  "peace.title": "{player} offers peace", "peace.text": "If you accept, the game ends and is scored now.", "peace.accept": "Accept peace", "peace.decline": "Refuse",
+
+  "battle.title": "Battle at {region}", "battle.vs": "against", "battle.you": "You", "battle.enemy": "Enemy", "battle.unknown": "Strength unknown", "battle.holding": "Holding", "battle.arrived": "Marched in", "battle.forced": "Forced March: -1", "battle.shaken": "Shaken: -1", "battle.desperate": "Desperate: strength doubled", "battle.gapped": "A way out is open",
+  "battle.terrainBonus": "Terrain +{n}", "battle.weather": "Weather: {weather}",
+  "battle.direct": "Direct tactic", "battle.indirect": "Indirect tactic", "battle.bonus": "+{n} if it wins", "battle.beats": "Beats {list}", "battle.marked": "Used last time: 1 less", "battle.enemyMarked": "The enemy used {direct} and {indirect} last time.",
+  "battle.lock": "Lock tactics", "battle.withdraw": "Withdraw to {region}", "battle.withdrawInfo": "No battle and no Unity lost. You lose 1 strength if the enemy chose Press.", "battle.noRetreat": "You have no legal retreat, so you cannot withdraw.", "battle.noFire": "Fire needs Plains or Forest, dry weather and 1 supply.", "battle.fireCost": "Costs 1 supply. The region becomes Ravaged.",
+  "battle.gapTitle": "The enemy army is trapped", "battle.gapText": "It is Desperate and fights with doubled strength. You can open a way out. It then fights with normal strength, and may retreat.", "battle.gapOpen": "Open a way out", "battle.gapClosed": "Keep it trapped",
+  "battle.observerTitle": "Your Observer reports: {direct}", "battle.observerText": "You may change one of your tactics.", "battle.observerKeep": "Keep my tactics", "battle.observerWithdraw": "Withdraw",
+  "tactic.press": "Press", "tactic.harry": "Harry", "tactic.holdLine": "Hold Line", "tactic.flank": "Flank", "tactic.ambush": "Ambush", "tactic.reserve": "Reserve", "tactic.fire": "Fire", "tactic.withdraw": "Withdraw",
+  "tactic.press.info": "Close in before light troops can escape", "tactic.harry.info": "Wear down a static defense", "tactic.holdLine.info": "Absorb the charge", "tactic.flank.info": "Go around an army that is waiting", "tactic.ambush.info": "Catch the flanking force", "tactic.reserve.info": "Stay calm and respond", "tactic.fire.info": "Powerful, but destroys the land",
+
+  "result.title": "Battle report: {region}", "result.won": "{player} wins by {n}", "result.holdingTie": "Equal power. {player} wins because it was Holding", "result.initiativeTie": "Equal power. {player} wins because it has initiative", "result.withdrawOne": "{player} withdrew", "result.withdrawBoth": "Both armies withdrew",
+  "result.beats": "{mine} beats {theirs}", "result.sameTactic": "Both chose {tactic}: no bonus", "result.line.strength": "Strength", "result.line.desperate": "Desperate: doubled", "result.line.direct": "{mine} beats {theirs}", "result.line.indirect": "{mine} beats {theirs}", "result.line.terrain": "Holding in {terrain}", "result.line.shaken": "Shaken", "result.line.forced": "Forced March", "result.power": "Power",
+  "result.chose": "{direct} and {indirect}", "result.strength": "Strength {before} to {after}", "result.destroyed": "Army destroyed", "result.unity": "Unity {n}", "result.unityNone": "Unity unchanged", "result.retreat": "Retreats to {region}", "result.hidden": "Strength stays hidden",
+
+  "season.report": "Season {n} report", "season.supply": "Your supply", "season.unity": "Unity", "season.events": "What happened", "season.total": "Total", "season.nothing": "No changes.", "season.start": "At the start", "season.end": "At the end",
+  "cause.income": "Income", "cause.mission": "Spy missions", "cause.recruit": "Recruiting", "cause.alliance": "Alliance bid", "cause.restore": "Restoring", "cause.spy": "Hiring a spy", "cause.decoy": "Making a decoy", "cause.forced": "Forced March", "cause.envoy": "Envoy", "cause.fire": "Fire", "cause.refund": "Refund", "cause.upkeep": "Upkeep", "cause.unpaid": "Unpaid upkeep", "cause.battle": "Battle", "cause.desperate": "Desperate army destroyed", "cause.withdraw": "Withdrawal", "cause.siege": "Siege losses", "cause.regionLost": "Lost control of a home region", "cause.homeRavaged": "Home region ravaged", "cause.longWar": "Long war: army in the field", "cause.rest": "No army in the field", "cause.assault": "Assault", "cause.forage": "Forage",
+  "cause.at": "{cause}, {region}",
+  "event.captured.envoy": "{player} takes {region} intact with an Envoy", "event.captured.assault": "{player} takes {region} by Assault", "event.captured.alliance": "{player} gains {region} through an alliance",
+  "event.ravaged.fire": "{region} is ravaged by Fire", "event.ravaged.assault": "{region} is ravaged by the Assault", "event.ravaged.forage": "{region} is ravaged by foraging",
+  "event.restored": "{player} restores {region}", "event.siege": "{player} siege of the enemy capital: {n} of {total} seasons", "event.siegeEnd": "{player} siege is broken",
+  "event.battle.won": "{player} wins the battle at {region}", "event.battle.none": "The battle at {region} ends in a withdrawal",
+  "event.crossing": "Two armies meet on the road at {region}", "event.bounced": "{player} has no room and turns back to {region}", "event.decoyRemoved": "{player} loses a decoy at {region}", "event.destroyed": "{player} loses an army at {region}",
+  "event.gap": "{player} leaves the enemy a way out at {region}", "event.captureFailed": "Your Envoy at {region} could not be paid", "event.allianceFailed": "Your alliance offer for {region} failed. Your bid is refunded",
+  "event.spyReady": "Your new spy is ready", "event.spyMissing": "One of your spies is missing. Its last report may be false", "event.spySpent": "Your False courier is gone", "event.peaceOffer": "{player} offered peace", "event.peaceDeclined": "{player} refused peace", "event.peaceAccepted": "{player} accepted peace",
+  "event.report.scout": "Scout: the piece at {region} is reported as strength {n}", "event.report.scoutDecoy": "Scout: the piece at {region} is reported as a decoy", "event.strength": "Your army at {region}: {n} strength ({cause})",
+
+  "over.win": "{player} wins", "over.draw": "The game is a draw", "over.reason.collapse": "The enemy's Unity collapsed.", "over.reason.siege": "The enemy capital fell to a siege.", "over.reason.score": "The higher score after the last season.", "over.reason.unity": "Scores were equal. Higher Unity decides.", "over.reason.strengthLost": "Scores and Unity were equal. Fewer losses decide.", "over.reason.tie": "Everything was equal.", "over.reason.peace": "Both sides agreed to peace, and the game was scored.",
+  "over.land": "Intact land", "over.unity": "Half of Unity", "over.total": "Total", "over.again": "New game",
+
+  "lesson.end": "End of the lesson",
+  "skirmish.title": "Skirmish", "skirmish.text": "One battle, with hidden strengths. Scout first if you like, then choose your tactics.", "skirmish.situation": "{holder} Holds {region} ({terrain}). {attacker} marches in from {from}. Weather: {weather}.", "skirmish.open": "Both armies march into {region} ({terrain}). Weather: {weather}.", "skirmish.yours": "Your army has strength {n}.", "skirmish.new": "Another battle", "skirmish.start": "Start battle", "skirmish.tally": "Battles won: Azure {a}, Crimson {b}", "skirmish.other": "Different situation", "skirmish.scout": "Scout the enemy", "skirmish.noScout": "Fight without scouting", "skirmish.spyTitle": "Before the battle", "skirmish.spyText": "Your spy can report the enemy's strength. The other side can do the same.",
+
+  "tutorial.title": "Tutorial", "tutorial.text": "Four short lessons. The enemy does not attack in lessons 1 and 3.", "tutorial.start": "Lesson {n}: {name}", "tutorial.done": "Lesson complete", "tutorial.nextLesson": "Next lesson", "tutorial.retry": "Try again", "tutorial.finished": "You know enough to play a full game.", "tutorial.step": "Lesson {n}, step {i} of {total}", "tutorial.failed": "The season ended before the goal was reached.",
+  "lesson.1.name": "Move and take land intact", "lesson.2.name": "Battle", "lesson.3.name": "Upkeep and Unity", "lesson.4.name": "Spies and decoys",
+  "lesson.1.0": "Your army stands in Long Fields. Each season starts with spies. You do not need them yet: select Continue without missions.", "lesson.1.1": "Select your army in Long Fields, then select West Ridge to March there. Choose Envoy, so the region stays Intact. Assault is free, but ravaged land scores nothing. Then lock your orders.", "lesson.1.done": "You control West Ridge and it is Intact. It now gives supply every season, and it counts for your score.",
+  "lesson.2.0": "An enemy army is next to you in Crossroads. First continue without missions.", "lesson.2.1": "Hold with your army in West Ridge. Hills give +1 to an army that Holds. The enemy will attack. Lock your orders.", "lesson.2.2": "Choose one Direct and one Indirect tactic. Each beats certain others: +2 for Direct, +3 for Indirect. The enemy used Press and Flank last time, and repeating gives it 1 less. Will it repeat them?", "lesson.2.done": "The report shows every number. Strength, tactics, terrain and penalties decide a battle. There are no dice.",
+  "lesson.3.0": "It is season 3, so an army in the field now costs half its strength, rounded up. Continue without missions.", "lesson.3.1": "You have 1 supply. Your army in West Meadow would cost 3, and you would lose strength and Unity. March it home to Stone Gate, where upkeep is 1. Then lock your orders.", "lesson.3.done": "At home the army costs only 1. With no army in the field you also gain 1 Unity.",
+  "lesson.4.0": "Two enemy pieces are near. One is a decoy with strength 0. Select each one on the map to Scout it, then send your spies.", "lesson.4.1": "Read the reports: select each enemy piece on the map. March onto the decoy with your army to remove it. Then lock your orders.", "lesson.4.done": "A decoy disappears when it meets an army. Remember that reports can be false: they always say Reported, never fact.",
+
+  "settings.title": "Settings", "settings.text": "Text size", "settings.motion": "Reduce motion", "settings.motionInfo": "Your system setting is always respected.",
+
+  "rules.title": "Rules",
+  "error.setupHome": "Armies and the decoy must be in your home regions.", "error.setupPerRegion": "Between 1 and {max} strength in each region.", "error.setupRegions": "Use {min} to {max} regions.", "error.setupTotal": "Place exactly {total} strength.", "error.setupDecoy": "The decoy needs a home region without an army.",
+  "error.notEnoughSpies": "You do not have enough spies.", "error.noTarget": "Choose a target for each mission.", "error.falseStrength": "A false strength must be 0 to 8.", "error.falseOrder": "The false order must be legal.", "error.cannotPay": "This costs {cost}, but you have {supply} supply.",
+  "error.recruitAmount": "At most {max} recruits per region.", "error.recruitWhere": "You cannot recruit there.", "error.tooStrong": "More than {max} strength would end in {region}.", "error.totalStrength": "You may have at most {max} total strength.", "error.noArmy": "There is no army there.", "error.split": "The parts of the army in {region} do not add up.", "error.decoyWhere": "You cannot place a decoy there.", "error.decoyMeets": "A decoy cannot share {region} with your other pieces.", "error.mixedInstructions": "Armies that meet in {region} need the same instruction.", "error.tooManyArmies": "You may have at most {max} armies.", "error.allianceWhere": "You cannot offer an alliance there.", "error.allianceBid": "The bid must be at least {min}.", "error.restoreWhere": "Only your Ravaged regions can be restored.", "error.tooManySpies": "You may have at most {max} spies.", "error.pathLength": "That is too far.", "error.noForcedMarch": "No Forced March in this weather.", "error.notConnected": "Those regions are not connected.", "error.capitalStop": "An army must stop in the enemy capital.", "error.oneTactic": "You may change only one tactic."
+}
