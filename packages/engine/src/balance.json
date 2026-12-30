@@ -1,0 +1,37 @@
+{
+  "seasons": 8,
+  "seasonNames": ["spring", "summer", "autumn", "winter"],
+  "start": { "supply": 6, "unity": 12, "strength": 10, "minRegions": 2, "maxRegions": 4, "maxPerRegion": 5, "spies": 2, "decoys": 1 },
+  "limits": { "armyStrength": 8, "totalStrength": 14, "armies": 4, "decoys": 2, "spies": 3, "recruitPerRegion": 2 },
+  "costs": { "recruit": 2, "recruitShaken": 3, "allianceExtra": 2, "restore": 2, "spy": 3, "decoy": 1, "forcedMarch": 1, "fire": 1, "envoyEnemyHome": 2 },
+  "missions": { "scout": 0, "listener": 2, "observer": 1, "counterspy": 1, "courier": 0, "fogExtra": 1 },
+  "tactics": { "direct": 2, "indirect": 3, "flankInPass": 1, "ambushInForest": 4, "fireInWind": 4, "repeatPenalty": 1 },
+  "terrain": { "Plains": 0, "Forest": 0, "Hills": 1, "Marsh": 1, "City": 1, "Pass": 2, "Capital": 2 },
+  "fire": { "terrain": ["Plains", "Forest"], "weather": ["clear", "wind", "fog"] },
+  "weather": {
+    "table": {
+      "spring": { "clear": 50, "rain": 30, "wind": 10, "fog": 10, "snow": 0 },
+      "summer": { "clear": 55, "rain": 15, "wind": 30, "fog": 0, "snow": 0 },
+      "autumn": { "clear": 45, "rain": 20, "wind": 15, "fog": 20, "snow": 0 },
+      "winter": { "clear": 30, "rain": 0, "wind": 10, "fog": 10, "snow": 50 }
+    },
+    "noForcedMarch": ["rain", "snow"],
+    "snowUpkeep": 1
+  },
+  "battle": {
+    "shakenPenalty": 1,
+    "forcedMarchPenalty": 1,
+    "desperateMultiplier": 2,
+    "desperateUnity": 1,
+    "withdrawPressLoss": 1,
+    "results": [
+      { "minMargin": 6, "loserStrength": 4, "loserUnity": 2, "winnerStrength": 0, "winnerUnity": 1 },
+      { "minMargin": 3, "loserStrength": 2, "loserUnity": 1, "winnerStrength": 0, "winnerUnity": 1 },
+      { "minMargin": 0, "loserStrength": 1, "loserUnity": 1, "winnerStrength": 1, "winnerUnity": 0 }
+    ]
+  },
+  "upkeep": { "home": 1, "fieldEarly": 1, "fieldLateFrom": 3, "fieldLatePerStrength": 0.5, "unsuppliedMultiplier": 2, "unpaidStrength": 1, "unpaidUnity": 1 },
+  "unity": { "max": 12, "shaken": 3, "rest": 1, "longWarSeason": 6, "longWar": -1, "regionLost": -1, "homeRavaged": -1 },
+  "siege": { "minStrength": 6, "attrition": 2, "seasons": 3 },
+  "score": { "unityDivisor": 2 }
+}
