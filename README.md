@@ -2,6 +2,36 @@
 
 A turn-based strategy board game for the browser, for two players on one computer or one player against the computer. The rules are in [SPECS.md](SPECS.md). Where the specification leaves a question open, [docs/RULINGS.md](docs/RULINGS.md) has the answer the game uses.
 
+![The map in the Plan phase, with arrows for the orders](docs/images/plan.jpg)
+
+## Features
+
+**Plan in secret, move at the same time.** Both players give orders, then everything happens at once. Arrows show your marches, and the bar below adds up the cost and upkeep before you lock. You see where enemy pieces are but not how strong they are, so you can keep a note on each one. Blue stripes and red dots show who controls a region, and cracks show Ravaged land, which gives no supply and no score.
+
+**Spies and deception.** Scout a piece, listen to an order, watch a battle, catch enemy spies or send false reports. A piece may also be a decoy with no army at all.
+
+![Two spies with a mission and a target each](docs/images/spies.jpg)
+
+**Battles without dice.** Each side secretly picks a direct and an indirect tactic. Terrain, weather and what you used last time change what they are worth, and you can also withdraw.
+
+![Choosing tactics at Iron Gate](docs/images/battle.jpg)
+
+**Every result is explained.** The battle report adds up the power line by line, and the season report lists each change in supply and Unity (public support) with its cause.
+
+| Battle report | Season report |
+|---|---|
+| ![Crimson wins by 2](docs/images/battle-report.jpg) | ![Supply, Unity and events of season 3](docs/images/season-report.jpg) |
+
+**One or two players.** Play against the computer, with three levels and three personalities, or against someone on the same computer. With two players, a page between turns hides each side's secrets. There are also single battles called skirmishes.
+
+| New game | Final score |
+|---|---|
+| ![Opponent, side, level and personality](docs/images/new-game.jpg) | ![Azure wins because the enemy's Unity collapsed](docs/images/final-score.jpg) |
+
+**A tutorial in four lessons.** Hints above the map explain each step. You can also open the rules over the map without losing your orders.
+
+![Lesson 2, with a hint above the map](docs/images/tutorial.jpg)
+
 ## Play
 
 ```
