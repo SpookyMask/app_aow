@@ -2,7 +2,6 @@ import { useState } from "react";
 import type { Level, Personality } from "@wai/ai";
 import { PLAYERS, type Player } from "@wai/engine";
 import { t } from "../i18n";
-import { rulesEn } from "../i18n/rules.en";
 import { LESSONS } from "../lessons";
 import type { Config, Seat, Session } from "../session";
 import { TEXT_SIZES, type Settings } from "../settings";
@@ -114,18 +113,6 @@ export function PassScreen({ player, season, onReady }: { player: Player; season
       {season > 0 && <p>{t("pass.peek", { season })}</p>}
       <p>{t("pass.text")}</p>
       <button type="button" className="primary" onClick={onReady}>{t("pass.ready", { player: playerName(player) })}</button>
-    </Page>
-  );
-}
-
-export function RulesScreen({ onBack }: { onBack: () => void }) {
-  return (
-    <Page title={t("rules.title")}>
-      <button type="button" onClick={onBack}>{t("common.back")}</button>
-      {rulesEn.map((s) => (
-        <section key={s.title}><h2>{s.title}</h2><ul>{s.items.map((x) => <li key={x}>{x}</li>)}</ul></section>
-      ))}
-      <button type="button" onClick={onBack}>{t("common.back")}</button>
     </Page>
   );
 }

@@ -1,5 +1,6 @@
 import { balance } from "../balance";
 import { changeStrength, changeSupply, emit, type Ctx } from "../events";
+import { envoyCost } from "../supply";
 import type { Army, ArmyOrder, Input, ListenerInput, PlanInput, Player } from "../types";
 import { PLAYERS } from "../types";
 import { checkListenerChange, checkPlan, orderEnd, recruitPrice } from "../validate";
@@ -46,8 +47,9 @@ export function carryOutPlans(ctx: Ctx): Unit[] {
   const { costs } = balance;
   const units: Unit[] = [];
   for (const p of PLAYERS) {
-    const { envoys } = checkPlan({ ...viewFor(s, p), supply: Infinity }, s.plans[p]!);
-    const plan = s.plans[p]!;
+    const plan = s.plans[p]!; // Already checked when it was locked or changed.
+    const envoys: Record<string, number> = {};
+    for (const o of plan.orders) if (o.instruction === "envoy") envoys[orderEnd(o)] = envoyCost(s.regions, orderEnd(o), p)!;
     s.players[p].supply += s.planCost[p];
     s.planCost[p] = 0;
 

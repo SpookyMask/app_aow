@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "apps/web/e2e",
   fullyParallel: true,
-  workers: 12,
+  workers: 6,
   timeout: 60_000,
   reporter: "line",
   use: { actionTimeout: 5_000, baseURL: "http://localhost:4173", channel: "chrome", viewport: { width: 1366, height: 820 } },

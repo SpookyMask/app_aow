@@ -45,7 +45,7 @@ export function resolve(
     }
   }
   const ctx: Ctx = { s: copyState(state), events: [] };
-  STEPS[state.phase](ctx, structuredClone(inputs));
+  STEPS[state.phase](ctx, inputs); // Inputs are only read. The purity test checks this.
   return { state: ctx.s, events: ctx.events };
 }
 

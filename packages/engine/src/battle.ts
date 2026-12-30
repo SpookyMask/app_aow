@@ -237,13 +237,12 @@ export function resolveBattle(ctx: Ctx): void {
     if (armies[p].strength === 0) removeArmy(ctx, "R7.6", armies[p], "destroyed");
   }
   if (report.winner) {
-    emit(ctx, "R7.6", { type: "battle", report: structuredClone(report) });
+    emit(ctx, "R7.6", { type: "battle", report });
   } else {
     // No power was compared, so nobody learns the other side's strength.
     for (const p of PLAYERS) {
-      const seen = structuredClone(report);
-      Object.assign(seen.sides[other(p)], { strengthBefore: null, strengthAfter: null });
-      emit(ctx, "R7.5", { type: "battle", report: seen }, p);
+      const hidden = { ...report.sides[other(p)], strengthBefore: null, strengthAfter: null };
+      emit(ctx, "R7.5", { type: "battle", report: { ...report, sides: { ...report.sides, [other(p)]: hidden } } }, p);
     }
   }
 }

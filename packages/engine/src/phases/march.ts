@@ -1,8 +1,7 @@
 import { balance } from "../balance";
 import { emit, removeArmy, type Ctx } from "../events";
-import { getRegion, REGION_IDS } from "../map";
+import { getRegion } from "../map";
 import type { Army } from "../types";
-import { PLAYERS } from "../types";
 import type { Unit } from "./plan";
 
 const idNumber = (a: Army) => Number(a.id.slice(1));
@@ -14,10 +13,10 @@ export function march(ctx: Ctx, units: Unit[]): void {
   let active = units;
 
   const meet = () => {
-    for (const region of REGION_IDS) {
+    const crimson = new Set(active.filter((u) => u.army.owner === "B").map((u) => u.army.region));
+    const shared = new Set(active.filter((u) => u.army.owner === "A" && crimson.has(u.army.region)).map((u) => u.army.region));
+    for (const region of [...shared].sort()) {
       const here = active.filter((u) => u.army.region === region);
-      const sides = PLAYERS.map((p) => here.filter((u) => u.army.owner === p));
-      if (sides[0].length === 0 || sides[1].length === 0) continue;
       for (const u of here) u.stopped = true; // R6.2
       // R3.6: a decoy disappears whenever it meets any enemy piece.
       const decoys = here.filter((u) => u.army.strength === 0);
@@ -50,9 +49,8 @@ export function march(ctx: Ctx, units: Unit[]): void {
 
   // R6.5: undo moves until nothing is too strong. Starting positions are always legal, so this ends.
   for (;;) {
-    const crowded = REGION_IDS.flatMap((region) => PLAYERS.map((owner) =>
-      active.filter((u) => u.army.region === region && u.army.owner === owner)))
-      .find((group) => group.reduce((sum, u) => sum + u.army.strength, 0) > balance.limits.armyStrength);
+    const crowded = groups(active, (u) => u.army)
+      .find((group) => group.length > 1 && group.reduce((sum, u) => sum + u.army.strength, 0) > balance.limits.armyStrength);
     if (!crowded) break;
     const { army } = crowded
       .filter((u) => trail.get(u.army)!.length > 0)
@@ -65,16 +63,27 @@ export function march(ctx: Ctx, units: Unit[]): void {
   }
 
   mergeArmies(ctx);
-  s.battles = REGION_IDS
-    .filter((id) => PLAYERS.every((p) => s.armies.some((a) => a.region === id && a.owner === p)))
+  const crimson = new Set(s.armies.filter((a) => a.owner === "B").map((a) => a.region));
+  s.battles = s.armies.filter((a) => a.owner === "A" && crimson.has(a.region)).map((a) => a.region)
     .sort((a, b) => getRegion(b).value - getRegion(a).value || (a < b ? -1 : 1));
 }
 
+/** Pieces of one player in one region, ordered by region and then by player. */
+function groups<T>(items: readonly T[], piece: (item: T) => Army): T[][] {
+  const byPlace = new Map<string, T[]>();
+  for (const item of items) {
+    const { region, owner } = piece(item);
+    const group = byPlace.get(region + owner);
+    if (group) group.push(item);
+    else byPlace.set(region + owner, [item]);
+  }
+  return [...byPlace].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([, group]) => group);
+}
+
 function mergeArmies(ctx: Ctx): void {
-  for (const region of REGION_IDS) {
-    for (const p of PLAYERS) {
-      const here = ctx.s.armies.filter((a) => a.region === region && a.owner === p);
-      if (here.length < 2) continue;
+  for (const here of groups(ctx.s.armies, (a) => a)) {
+    if (here.length > 1) {
+      const { region, owner: p } = here[0];
       const armies = here.filter((a) => a.strength > 0);
       const [keep, ...rest] = (armies.length ? armies : here).sort((a, b) => idNumber(a) - idNumber(b));
       for (const a of here) if (a.strength === 0 && a !== keep) removeArmy(ctx, "R3.5", a, "decoyRemoved");

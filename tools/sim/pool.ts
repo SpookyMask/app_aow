@@ -2,8 +2,8 @@ import { spawn } from "node:child_process";
 import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
 
-/** Leaves a quarter of the processor free, so the computer stays usable. */
-export const WORKERS = Math.max(1, Math.min(16, Math.floor(availableParallelism() * 0.75)));
+/** More processes than this slow each other down: 1600 random games take 4 s with 4 and 7 s with 16. */
+export const WORKERS = Number(process.env.WORKERS) || Math.max(1, Math.min(4, availableParallelism() - 1));
 
 /** Runs `script` in several processes, each with its share of `jobs`, and returns their results. */
 export async function share<Result>(script: string, jobs: readonly unknown[], workers = WORKERS): Promise<Result[]> {

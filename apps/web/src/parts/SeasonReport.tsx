@@ -26,6 +26,17 @@ export function eventText(e: GameEvent): string | null {
 
 type Resource = Extract<GameEvent, { type: "supply" | "unity" }>;
 
+/** An Envoy is reserved, refunded and then paid. Leaves out each refund together with the payment it cancels. */
+function withoutRefunds(changes: Resource[]): Resource[] {
+  const left: Resource[] = [];
+  for (const e of changes) {
+    const paid = e.cause === "refund" ? left.findIndex((x) => x.region === e.region && x.amount === -e.amount) : -1;
+    if (paid < 0) left.push(e);
+    else left.splice(paid, 1);
+  }
+  return left;
+}
+
 /** U4: each change of Supply and Unity with its cause. `player` is null when both players read together. */
 export function SeasonReport({ events, player }: { events: GameEvent[]; player: Player | null }) {
   const changes = (type: "supply" | "unity", p: Player) => events.filter((e): e is Resource => e.type === type && e.player === p);
@@ -33,7 +44,7 @@ export function SeasonReport({ events, player }: { events: GameEvent[]; player: 
   const order = player ? [player, other(player)] : PLAYERS;
   return (
     <div className="season-report">
-      {player && <Ledger title={t("season.supply")} changes={changes("supply", player)} />}
+      {player && <Ledger title={t("season.supply")} changes={withoutRefunds(changes("supply", player))} />}
       {order.map((p) => <Ledger key={p} title={<>{t("season.unity")}: <Banner player={p} /></>} changes={changes("unity", p)} />)}
       <section className="happened">
         <h3>{t("season.events")}</h3>

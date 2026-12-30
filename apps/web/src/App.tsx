@@ -1,7 +1,8 @@
 import { useEffect, useReducer, useState } from "react";
 import { createSkirmish, type Player } from "@wai/engine";
 import { LESSONS } from "./lessons";
-import { MainMenu, NewGame, RulesScreen, SettingsScreen, SkirmishMenu, TutorialMenu, type Screen } from "./screens/Menus";
+import { MainMenu, NewGame, SettingsScreen, SkirmishMenu, TutorialMenu, type Screen } from "./screens/Menus";
+import { RulesScreen } from "./parts/Rules";
 import { Play } from "./screens/Play";
 import { newGame, newSession, reduce, restore, store, type Config, type Session } from "./session";
 import { applySettings, loadSettings } from "./settings";

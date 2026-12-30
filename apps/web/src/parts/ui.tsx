@@ -17,9 +17,9 @@ export function errorText(error: RuleError): string {
 }
 
 /** A full page with a heading that takes the focus, so keyboard and screen reader users start there. */
-export function Page({ title, children, wide, className = "" }: { title: ReactNode; children: ReactNode; wide?: boolean; className?: string }) {
+export function Page({ title, children, wide, focus = true, className = "" }: { title: ReactNode; children: ReactNode; wide?: boolean; focus?: boolean; className?: string }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus(), []);
+  useEffect(() => { if (focus) heading.current?.focus(); }, [focus]);
   return (
     <main className={`page ${wide ? "wide" : ""} ${className}`}>
       <h1 ref={heading} tabIndex={-1}>{title}</h1>

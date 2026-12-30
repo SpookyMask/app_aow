@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { balance, PLAYERS, scoreOf, seasonName, type Forecast, type View } from "@wai/engine";
 import { t } from "../i18n";
+import { RulesDialog } from "./Rules";
 import { Banner, playerName } from "./ui";
 
 export function TopBar({ view, forecast, onMenu }: { view: View; forecast?: Forecast | null; onMenu: () => void }) {
+  const [rules, setRules] = useState(false);
   return (
     <header className="topbar">
       <div className="season">
@@ -26,6 +29,9 @@ export function TopBar({ view, forecast, onMenu }: { view: View; forecast?: Fore
         {forecast && <span>{t("top.forecast", { income: forecast.income, upkeep: forecast.upkeepTotal })}</span>}
         <span>{t("top.initiative", { player: playerName(view.initiative) })}</span>
       </div>
+      <button type="button" className="plain" onClick={() => setRules(true)}>{t("menu.rules")}</button>
+      {/* A dialog keeps the unlocked orders, which leaving for the menu would discard. */}
+      {rules && <RulesDialog onClose={() => setRules(false)} />}
       <button type="button" className="plain" onClick={onMenu}>{t("common.menu")}</button>
     </header>
   );

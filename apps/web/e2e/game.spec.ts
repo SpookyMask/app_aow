@@ -48,6 +48,13 @@ test("orders: arrows, costs, undo, split and recruit (U1)", async ({ page }) => 
   await expect(verdict).toContainText("Cost 0 of");
   await click(page, "Undo");
   await expect(page.locator(".arrow")).toHaveCount(0);
+  // Reading the rules keeps the plan.
+  await region(page, "N1").click();
+  await page.locator(".topbar").getByRole("button", { name: "Rules" }).click();
+  await expect(page.getByRole("dialog")).toContainText("Forced March");
+  await page.getByRole("dialog").getByRole("button", { name: "Back" }).first().click();
+  await expect(page.locator(".arrow")).toHaveCount(1);
+  await click(page, "Undo");
   await click(page, "Recruit +");
   await expect(page.locator(".piece-A text").filter({ hasText: "4" })).toHaveCount(2);
   await click(page, "Split the army");

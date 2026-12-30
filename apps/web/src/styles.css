@@ -54,6 +54,7 @@ input[type="radio"], input[type="checkbox"] { width: 1.15rem; height: 1.15rem; a
 
 .page { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
 .page.wide { max-width: 68rem; }
+.page > section { margin-top: 1.2rem; }
 .menu nav { display: grid; gap: 0.6rem; max-width: 24rem; }
 .menu nav button { text-align: left; }
 .menu nav button small { display: block; color: inherit; opacity: 0.85; }
@@ -110,6 +111,9 @@ input[type="radio"], input[type="checkbox"] { width: 1.15rem; height: 1.15rem; a
 .setup-row .check { margin: 0; }
 [data-text="200"] .setup-row { grid-template-columns: minmax(0, 1fr); }
 .setup-layout .panel { border: 2px solid var(--ink); }
+
+dialog.rules { width: min(46rem, 94vw); max-height: 90vh; padding: 0; border: 2px solid var(--ink); background: var(--paper-light); color: var(--ink); }
+dialog::backdrop { background: rgb(42 34 26 / 0.5); }
 
 /* Map */
 .map .roads path { stroke: var(--ink-soft); stroke-width: 5; stroke-dasharray: 14 7; opacity: 0.55; fill: none; }

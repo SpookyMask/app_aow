@@ -1,6 +1,4 @@
-import { makeRandom, randomInput } from "@wai/engine";
-import type { Decide } from "./types";
-
+export { believe, sample, afterReport, mean, type Belief } from "./belief";
+export { decide } from "./decide";
+export { habits, solve } from "./tactics";
 export * from "./types";
-
-export const decide: Decide = (view, _events, options) => randomInput(view, makeRandom(options.seed));
