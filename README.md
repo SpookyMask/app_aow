@@ -1,6 +1,26 @@
 # Whole and Intact
 
-A turn-based strategy board game for the browser, for two players on one computer or one player against the computer. The rules are in [SPECS.md](SPECS.md). Where the specification leaves a question open, [docs/RULINGS.md](docs/RULINGS.md) has the answer the game uses.
+A turn-based strategy board game for the browser, for two players on one computer or one player against the computer.
+
+## How it was made
+
+The following text is from me. Everything else is gifted by **Cloude**
+
+    I asked Claude App to summarize Sun Tzu's Art of War in MD format. It didn't have the text, but it could do it, because it was trained on itwas train on the book.
+
+    Then I told it to generate the specification for a board game played on computer, that best fits the geist of the summary.
+
+    It did what it did and long story short, here's the game.
+
+    Goodbye Vibe Coding. Welcome Lazy Coding!
+
+    Tho model was Opus 5.6 high effort
+
+
+
+
+
+ The rules are in [SPECS.md](SPECS.md). Where the specification leaves a question open, [docs/RULINGS.md](docs/RULINGS.md) has the answer the game uses.
 
 ![The map in the Plan phase, with arrows for the orders](docs/images/plan.jpg)
 
@@ -65,9 +85,4 @@ A running game is saved in the browser after every decision. Add `?seed=5` to th
 
 
 
-## How it was made
 
-1. Asked Claude App to summarize Sun Tzu's Art of War in MD format.
-2. Then told it to generate SPECS.md, the specification for a board game played on computer, based on that game.
-3. I put the SPECS.md file in this empty project and asked Claude to build the game according to it.
-Tho model was Opus 5.6 high effort
